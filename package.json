@@ -1,19 +1,16 @@
 {
   "name": "yolo-ai",
-  "version": "0.3.2",
-  "description": "Run any AI agent CLI with its permission prompts skipped — one `yolo <agent>` prefix for claude, agy, codex, gemini and friends.",
+  "version": "0.3.4",
+  "description": "Skip permission prompts across Claude Code, Codex, and Gemini CLI with one prefix.",
   "keywords": [
-    "ai",
-    "agent",
-    "agents",
-    "cli",
-    "claude",
     "claude-code",
     "codex",
-    "gemini",
+    "gemini-cli",
+    "ai-coding-agent",
+    "permission",
     "yolo",
-    "skip-permissions",
-    "dangerously-skip-permissions"
+    "cli",
+    "developer-tools"
   ],
   "license": "MIT",
   "bin": {

@@ -62,6 +62,19 @@ check('a .exe spawns directly', () => {
   assert.strictEqual(cmd, 'C:\\x\\agy.exe');
   assert.deepStrictEqual(argv, ['--version']);
 });
+check('Windows resolution never chooses an unlaunchable npm shell shim', () => {
+  const origPlatform = process.platform;
+  Object.defineProperty(process, 'platform', { value: 'win32' });
+  try {
+    const { resolveAgent } = require('../lib/detect');
+    for (const name of ['codex', 'claude']) {
+      const exe = resolveAgent(name);
+      if (exe) assert.notStrictEqual(path.extname(exe).toLowerCase(), '', `${name} resolved to ${exe}`);
+    }
+  } finally {
+    Object.defineProperty(process, 'platform', { value: origPlatform });
+  }
+});
 
 console.log('\nagent resolution');
 check('an agent never resolves to yolo entry point itself', () => {

@@ -1,8 +1,18 @@
-# yolo-ai
+# yolo-ai — skip AI CLI permission prompts with one prefix
 
 English | [中文](README.zh-CN.md)
 
-One `yolo` prefix for every AI agent CLI's "skip the permission prompts" flag.
+Skip permission prompts across Claude Code, Codex, and Gemini CLI with one
+prefix. `yolo` finds installed agent CLIs and passes each tool's own
+permission-bypass flag.
+
+## Install
+
+```bash
+npm install -g yolo-ai
+```
+
+## Use it in 10 seconds
 
 ```bash
 yolo claude                 # claude --dangerously-skip-permissions
@@ -17,14 +27,9 @@ remembers them for you.
 > deleting files, pushing commits, installing packages — without asking. Use it
 > where you'd be comfortable running the agent unsupervised.
 
-## Install
-
-```bash
-npm install -g yolo-ai
-```
-
-Works in Git Bash, PowerShell, cmd.exe, zsh and bash. No PATH edits, no shell rc
-edits, no profile edits — the shims resolve through PATH lookup alone.
+Works in Git Bash, PowerShell, cmd.exe, zsh and bash. It searches PATH, npm and
+nvm directories, and common native agent install locations, so switching
+terminals does not change which installed agent yolo can find.
 
 ## Usage
 
