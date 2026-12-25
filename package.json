@@ -1,6 +1,6 @@
 {
   "name": "yolo-ai",
-  "version": "0.3.5",
+  "version": "0.3.6",
   "description": "Skip permission prompts across Claude Code, Codex, and Gemini CLI with one prefix.",
   "keywords": [
     "claude-code",
