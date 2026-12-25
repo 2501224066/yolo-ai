@@ -7,7 +7,7 @@ const assert = require('node:assert');
 const path = require('node:path');
 
 const registry = require('../lib/registry');
-const { buildCommand } = require('../lib/exec');
+const { buildCommand, withExeDirInPath } = require('../lib/exec');
 const { resolveAgent, ownDirs, defaultDirs, pathDirs } = require('../lib/detect');
 
 let passed = 0;
@@ -40,11 +40,48 @@ check('.cmd goes through cmd.exe on Windows (EINVAL workaround)', () => {
   const origPlatform = process.platform;
   Object.defineProperty(process, 'platform', { value: 'win32' });
   try {
-    const { cmd } = buildCommand('C:\\x\\claude.cmd', []);
+    const { cmd, argv, windowsVerbatimArguments } = buildCommand(
+      'C:\\Program Files\\nodejs\\claude.cmd',
+      ['--dangerously-skip-permissions', '-p', 'hello world']
+    );
     assert.ok(/cmd\.exe$/i.test(cmd), `got ${cmd}`);
+    assert.strictEqual(windowsVerbatimArguments, true);
+    assert.strictEqual(
+      argv[3],
+      '""C:\\Program Files\\nodejs\\claude.cmd" --dangerously-skip-permissions -p "hello world""'
+    );
   } finally {
     Object.defineProperty(process, 'platform', { value: origPlatform });
   }
+});
+if (process.platform === 'win32') {
+  check('.cmd in a path with spaces executes without double-quote corruption', () => {
+    const fs = require('node:fs');
+    const os = require('node:os');
+    const { spawnSync } = require('node:child_process');
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'yolo cmd test '));
+    const cmdFile = path.join(dir, 'echo-args.cmd');
+    fs.writeFileSync(cmdFile, '@echo off\r\necho %*\r\n');
+    try {
+      const { cmd, argv, windowsVerbatimArguments } = buildCommand(cmdFile, [
+        '--dangerously-skip-permissions',
+        '-p',
+        'hello world',
+      ]);
+      const r = spawnSync(cmd, argv, { windowsVerbatimArguments, encoding: 'utf8' });
+      assert.strictEqual(r.status, 0, r.stderr);
+      assert.strictEqual(r.stdout.trim(), '--dangerously-skip-permissions -p "hello world"');
+    } finally {
+      fs.rmSync(dir, { recursive: true, force: true });
+    }
+  });
+}
+check('withExeDirInPath prepends exe dir only when missing', () => {
+  const exe = path.join('C:', 'Custom Dir', 'agent.exe');
+  const env = withExeDirInPath(exe, { PATH: 'C:\\Windows\\System32' });
+  assert.ok(env.PATH.startsWith(path.dirname(exe) + path.delimiter));
+  const same = withExeDirInPath(exe, env);
+  assert.strictEqual(same.PATH, env.PATH);
 });
 check('.ps1 goes through powershell on Windows', () => {
   const origPlatform = process.platform;
