@@ -1,0 +1,19 @@
+name: Bug report
+description: Report a bug in yolo-ai (command routing, PATH discovery, or flag mismatch)
+title: "[bug]: "
+labels: ["bug"]
+body:
+  - type: input
+    id: os_shell
+    attributes:
+      label: OS & Shell
+      placeholder: Windows 11 / PowerShell 5.1, macOS / zsh, Ubuntu / bash
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: Output of `yolo --version`, `yolo --dry-run <agent>`, and error message
+      render: shell
+    validations:
+      required: true

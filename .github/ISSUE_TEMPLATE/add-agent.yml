@@ -1,0 +1,33 @@
+name: Add a new AI agent
+description: Request or propose support for another AI CLI agent in lib/registry.js
+title: "[agent]: add support for <name>"
+labels: ["enhancement", "good first issue"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Adding an agent to `yolo-ai` usually takes one line in `lib/registry.js`.
+        If you'd like to open a PR directly, see `CONTRIBUTING.md`!
+  - type: input
+    id: cli_name
+    attributes:
+      label: CLI command name
+      description: The executable name on PATH (e.g. `claude`, `codex`, `gemini`)
+      placeholder: myagent
+    validations:
+      required: true
+  - type: input
+    id: flag
+    attributes:
+      label: Skip-permissions flag (verified via `--help`)
+      description: Paste the exact flag from `<cli> --help`
+      placeholder: --dangerously-skip-permissions
+    validations:
+      required: true
+  - type: textarea
+    id: help_output
+    attributes:
+      label: Relevant `--help` output
+      description: Paste the lines from `<cli> --help` showing the permission-bypass flag.
+    validations:
+      required: true
